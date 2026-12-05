@@ -10,6 +10,8 @@ import unittest
 import pytest
 from selenium import webdriver
 from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
@@ -39,5 +41,28 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         if hasattr(self, "browser"):
             self.browser.quit()
 
-    # TODO: S1 için ilk test metodunuzu ekleyiniz; sonra akışları genişletiniz.
-    # self.browser, self.wait ve self.base_url hazırlıkta tanımlanır.
+    def test_s1_initial_page_shows_form_and_message_without_result(self):
+        # Kullanıcı sorgulama sayfasını ilk kez açar.
+        self.browser.get(self.base_url + "/")
+
+        # Sayfa başlığında "Öğrenci Sorgulama" görür.
+        heading = self.wait.until(
+            EC.presence_of_element_located((By.TAG_NAME, "h1"))
+        )
+        self.assertEqual(heading.text, "Öğrenci Sorgulama")
+
+        # Numara kutusu ve arama düğmesi görünür durumdadır.
+        student_no_input = self.browser.find_element(By.ID, "student-no")
+        self.assertTrue(student_no_input.is_displayed())
+        self.assertEqual(student_no_input.get_attribute("value"), "")
+        search_button = self.browser.find_element(By.ID, "search-button")
+        self.assertTrue(search_button.is_displayed())
+
+        # Yönlendirme mesajı numara girmesini ister.
+        message = self.browser.find_element(By.ID, "search-message")
+        self.assertEqual(message.text, "Öğrenci numarası giriniz.")
+
+        # Henüz arama yapılmadığı için sonuç kartı sayfada yoktur.
+        self.assertEqual(
+            self.browser.find_elements(By.ID, "student-result"), []
+        )
