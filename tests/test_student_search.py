@@ -1,4 +1,6 @@
 """find_student için birim testleri."""
+# S3 birim testi ilk calistirmada gecti.
+
 from student_data import STUDENTS
 from student_search import find_student
 
