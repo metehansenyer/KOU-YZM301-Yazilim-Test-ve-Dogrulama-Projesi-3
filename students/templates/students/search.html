@@ -9,10 +9,17 @@
 
     <form method="get" action="/">
         <label for="student-no">Öğrenci numarası</label>
-        <input id="student-no" name="student_no" type="text">
+        <input id="student-no" name="student_no" type="text" value="{{ student_no }}">
         <button id="search-button" type="submit">Ara</button>
     </form>
 
     <p id="search-message">{{ message }}</p>
+
+    {% if student %}
+    <div id="student-result">
+        <p id="result-student-no">{{ student.student_no }}</p>
+        <p id="result-full-name">{{ student.full_name }}</p>
+    </div>
+    {% endif %}
 </body>
 </html>
