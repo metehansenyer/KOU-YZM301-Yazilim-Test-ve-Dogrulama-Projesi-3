@@ -66,3 +66,31 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(
             self.browser.find_elements(By.ID, "student-result"), []
         )
+
+    def test_s2_user_searches_20260001_and_sees_ada_deniz(self):
+        # Kullanıcı ana sayfayı açar.
+        self.browser.get(self.base_url + "/")
+
+        # Arama kutusuna 20260001 yazar ve Ara düğmesine basar.
+        student_no_input = self.browser.find_element(By.ID, "student-no")
+        student_no_input.clear()
+        student_no_input.send_keys("20260001")
+        self.browser.find_element(By.ID, "search-button").click()
+
+        # Sonuç kartında Ada Deniz ve 20260001 bilgilerinin göründüğünü doğrular.
+        result_card = self.wait.until(
+            EC.presence_of_element_located((By.ID, "student-result"))
+        )
+        self.assertTrue(result_card.is_displayed())
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-student-no").text,
+            "20260001",
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text,
+            "Ada Deniz",
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text,
+            "Öğrenci bulundu.",
+        )
