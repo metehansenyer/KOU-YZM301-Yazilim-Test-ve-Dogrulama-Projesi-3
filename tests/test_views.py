@@ -113,3 +113,24 @@ def test_s2_search_20260001_shows_ada_deniz_result_card(client):
     result_name = find_by_id(elements, "result-full-name")
     assert result_name is not None
     assert result_name["text"].strip() == "Ada Deniz"
+
+def test_s3_search_20260002_shows_ege_kaya_result_card(client):
+    response = client.get("/", {"student_no": "20260002"})
+    elements = parse_page(response)
+
+    assert response.status_code == 200
+
+    message = find_by_id(elements, "search-message")
+    assert message is not None
+    assert message["text"].strip() == "Öğrenci bulundu."
+
+    result_card = find_by_id(elements, "student-result")
+    assert result_card is not None
+
+    result_no = find_by_id(elements, "result-student-no")
+    assert result_no is not None
+    assert result_no["text"].strip() == "20260002"
+
+    result_name = find_by_id(elements, "result-full-name")
+    assert result_name is not None
+    assert result_name["text"].strip() == "Ege Kaya"
