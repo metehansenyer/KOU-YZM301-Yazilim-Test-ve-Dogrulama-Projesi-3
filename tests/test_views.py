@@ -3,6 +3,8 @@
 S1'in başlık testi hazır verilmiştir; diğer kontroller ve sonraki senaryoların
 testleri bu dosyaya eklenir.
 """
+# S3 web gorunum testi ilk calistirmada gecti.
+
 from html.parser import HTMLParser
 
 
