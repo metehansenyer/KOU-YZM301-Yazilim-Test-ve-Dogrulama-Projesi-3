@@ -11,7 +11,9 @@ def find_student(students, student_no):
     eşleşmeyen numara için None döndürülür. Kısmi eşleşme yapılmaz.
     Öğrenci numaralarının başındaki sıfırlar korunur.
     Kaynak liste, kayıtlar ve kayıt sırası değiştirilmez.
+    Numaranın çevresindeki boşluklar temizlenir; yalnız boşluk boş sayılır.
     """
+    student_no = student_no.strip()
     if not student_no:
         return None
 

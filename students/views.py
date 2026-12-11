@@ -11,7 +11,7 @@ NOT_FOUND_MESSAGE = "Öğrenci bulunamadı."
 
 def search(request):
     """Öğrenci sorgulama sayfasını gösterir."""
-    student_no = request.GET.get("student_no", "")
+    student_no = request.GET.get("student_no", "").strip()
     student = None
     message = ENTER_NUMBER_MESSAGE
 
