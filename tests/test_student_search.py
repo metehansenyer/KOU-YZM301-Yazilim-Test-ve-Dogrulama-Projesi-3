@@ -22,3 +22,8 @@ def test_s4_unknown_student_no_returns_none():
 def test_s5_partial_student_no_returns_none():
     # "2026" tüm numaraların başında geçse de tam numara değildir.
     assert find_student(STUDENTS, "2026") is None
+
+
+def test_s6_empty_student_no_returns_none():
+    # Boş arama hiçbir kayıtla eşleşmemeli.
+    assert find_student(STUDENTS, "") is None
