@@ -1,19 +1,13 @@
 # Rapor Tabloları
 
-Köşeli parantezli alanlar gerçek çalışma sonuçları ve GitHub bağlantılarıyla
-doldurulmalıdır. Aşağıdaki örnek satırlar yapılmış bir çalışmayı temsil etmez.
-
 Grup numarası: 9  
 Public GitHub deposu: https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3  
 Ortam: Windows 11, Python 3.14.3, Django 5.2.19, pytest 8.4.2, pytest-django 4.14.0, Selenium 4.52.0, Microsoft Edge 158.0.4370.61  
 Son test komutu: `python manage.py runserver 127.0.0.1:8000` açıkken `python -m pytest -v`
 
-Teslim edilen kod ve testler, GitHub'daki projeyle uyumlu olmalıdır.
-
 ## 1. Senaryolar, testler ve son durum
 
-S1 ve E1 satırları örnek yazım içerir. Aynı senaryoyu doğrulayan birden fazla test
-aynı satırda gösterilebilir. S1 satırında grubun eklediği testler belirtilir.
+Her senaryo için yazılan testler, kullanılan araçlar ve son çalıştırmadaki sonuçlar aşağıdadır.
 
 | Senaryo | Beklenen sonuç | Test adı / araç | Sonuç |
 |---|---|---|---|
@@ -29,8 +23,7 @@ aynı satırda gösterilebilir. S1 satırında grubun eklediği testler belirtil
 
 ## 2. İki RED–GREEN döngüsü
 
-Grubun gerçekleştirdiği iki döngü için ilgili GitHub commit bağlantıları ve
-sonuçlar yazılır. S1 ve S2 aşağıda yalnız örnek olarak kullanılmıştır.
+Grubun gerçekleştirdiği iki RED–GREEN döngüsü ve GitHub commit bağlantıları aşağıdadır.
 
 | Senaryo | RED commit bağlantısı ve başarısızlık nedeni | GREEN commit bağlantısı ve sonuç |
 |---|---|---|
@@ -39,8 +32,7 @@ sonuçlar yazılır. S1 ve S2 aşağıda yalnız örnek olarak kullanılmıştı
 
 ## 3. Üyeler, GitHub hesapları ve katkılar
 
-Grubun 4–5 üyesinin tamamı tabloda yer almalıdır. Somut katkı test, uygulama veya
-kod incelemesiyle ilişkilendirilir. Eşli çalışmada üyelerin rolleri açıklanır.
+Grubun dört üyesi ve projeye somut katkıları aşağıdadır.
 
 | Ad soyad | Öğrenci numarası | GitHub kullanıcı adı | Somut katkı | Commit bağlantısı |
 |---|---|---|---|---|
@@ -48,6 +40,3 @@ kod incelemesiyle ilişkilendirilir. Eşli çalışmada üyelerin rolleri açık
 | Aslı Sudenur Şahin | 240229078 | aslisudesahin | S2 birim, görünüm ve Selenium testleri; `find_student` tam eşleşme kodu, `views.py` sorgu mantığı ve `search.html` sonuç kartı; Selenium Edge desteği; S3 birim ve görünüm testleri | [S2 RED](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/b40df4b), [S2 GREEN](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/8fe7c9a), [S2 sonuç kartı](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/9482fdb), [S2 Selenium GREEN](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/8412705), [S3](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/fa8f1b7) |
 | Beyza Nur Ulukuş | 240229076 | beyzanurulukus1 | S4 birim, görünüm ve Selenium testleri ile bulunamadı mesajı; S5 kısmi eşleşme testi; Üye 2'nin S2–S3 kodunun incelenmesi | [S4 RED](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/2be3142), [S4 GREEN](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/c781500), [S5](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/cfb6208) |
 | Pınar Erva Gündağ | 240229073 | pnarerva | S6 boş arama birim ve görünüm testleri; S8 liste/sıra korunumu birim testi; E1 boşluklu giriş testleri ve kodu (`student_search.py`, `views.py`); Üye 3'ün S4–S5 commit'lerinin incelenmesi; ZIP teslimi | [E1 RED](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/1eb1b95), [E1 GREEN](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/c38b12d), [S6](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/2c34bd9), [S8](https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/14168b8) |
-
-Tablolar bir uygulama görüntüsü, bir RED–GREEN karşılaştırması ve son toplu test
-çıktısıyla desteklenir. Her test için ayrı ekran görüntüsü gerekmez.
