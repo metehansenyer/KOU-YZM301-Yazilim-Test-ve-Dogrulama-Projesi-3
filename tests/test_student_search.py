@@ -47,3 +47,13 @@ def test_s8_search_does_not_modify_list_and_repeats_same_result():
     first["full_name"] = "Değiştirildi"
     assert students == snapshot
     assert find_student(students, "20260002") == second
+
+
+def test_e1_student_no_with_surrounding_spaces_finds_student():
+    # Numaranın çevresindeki boşluklar temizlenip arama yapılmalı.
+    result = find_student(STUDENTS, " 20260001 ")
+    assert result == {"student_no": "20260001", "full_name": "Ada Deniz"}
+
+
+def test_e1_only_spaces_is_treated_as_empty_search():
+    assert find_student(STUDENTS, "   ") is None

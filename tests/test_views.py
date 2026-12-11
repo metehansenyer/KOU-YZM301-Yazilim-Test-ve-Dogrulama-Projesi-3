@@ -167,3 +167,35 @@ def test_s6_empty_search_shows_enter_number_message_without_result_card(client):
     assert find_by_id(elements, "student-result") is None
     assert find_by_id(elements, "result-student-no") is None
     assert find_by_id(elements, "result-full-name") is None
+
+
+def test_e1_search_with_surrounding_spaces_shows_ada_deniz(client):
+    response = client.get("/", {"student_no": " 20260001 "})
+    elements = parse_page(response)
+
+    assert response.status_code == 200
+
+    message = find_by_id(elements, "search-message")
+    assert message is not None
+    assert message["text"].strip() == "Öğrenci bulundu."
+
+    result_no = find_by_id(elements, "result-student-no")
+    assert result_no is not None
+    assert result_no["text"].strip() == "20260001"
+
+    result_name = find_by_id(elements, "result-full-name")
+    assert result_name is not None
+    assert result_name["text"].strip() == "Ada Deniz"
+
+
+def test_e1_only_spaces_search_is_treated_as_empty(client):
+    response = client.get("/", {"student_no": "   "})
+    elements = parse_page(response)
+
+    assert response.status_code == 200
+
+    message = find_by_id(elements, "search-message")
+    assert message is not None
+    assert message["text"].strip() == "Öğrenci numarası giriniz."
+
+    assert find_by_id(elements, "student-result") is None
