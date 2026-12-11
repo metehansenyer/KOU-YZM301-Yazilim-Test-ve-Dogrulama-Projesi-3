@@ -27,3 +27,23 @@ def test_s5_partial_student_no_returns_none():
 def test_s6_empty_student_no_returns_none():
     # Boş arama hiçbir kayıtla eşleşmemeli.
     assert find_student(STUDENTS, "") is None
+
+
+def test_s8_search_does_not_modify_list_and_repeats_same_result():
+    students = [dict(student) for student in STUDENTS]
+    snapshot = [dict(student) for student in students]
+    original_ids = [id(student) for student in students]
+
+    first = find_student(students, "20260002")
+    second = find_student(students, "20260002")
+
+    # Aynı arama iki kez yapılınca aynı sonuç gelmeli.
+    assert first == second == {"student_no": "20260002", "full_name": "Ege Kaya"}
+    # Liste, kayıtlar ve sıra değişmemeli.
+    assert students == snapshot
+    assert [id(student) for student in students] == original_ids
+
+    # Dönen kaydı değiştirmek kaynak listeyi bozmamalı.
+    first["full_name"] = "Değiştirildi"
+    assert students == snapshot
+    assert find_student(students, "20260002") == second
