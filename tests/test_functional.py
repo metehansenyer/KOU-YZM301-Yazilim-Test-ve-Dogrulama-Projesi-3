@@ -108,3 +108,25 @@ class StudentSearchFunctionalTests(unittest.TestCase):
             self.browser.find_element(By.ID, "search-message").text,
             "Öğrenci bulundu.",
         )
+
+    def test_s4_unknown_student_no_shows_not_found_without_result(self):
+        # Kullanıcı sorgulama sayfasını açar.
+        self.browser.get(self.base_url + "/")
+
+        # Kayıtlı olmayan bir numara yazıp aramayı başlatır.
+        student_no_input = self.wait.until(
+            EC.presence_of_element_located((By.ID, "student-no"))
+        )
+        student_no_input.clear()
+        student_no_input.send_keys("99999999")
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.url_contains("student_no=99999999"))
+
+        # Sayfa öğrencinin bulunamadığını bildirir.
+        message = self.browser.find_element(By.ID, "search-message")
+        self.assertEqual(message.text, "Öğrenci bulunamadı.")
+
+        # Gösterilecek kayıt olmadığı için sonuç kartı sayfada yoktur.
+        self.assertEqual(
+            self.browser.find_elements(By.ID, "student-result"), []
+        )

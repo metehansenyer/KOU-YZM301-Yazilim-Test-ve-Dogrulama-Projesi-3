@@ -136,3 +136,19 @@ def test_s3_search_20260002_shows_ege_kaya_result_card(client):
     result_name = find_by_id(elements, "result-full-name")
     assert result_name is not None
     assert result_name["text"].strip() == "Ege Kaya"
+
+
+def test_s4_unknown_student_shows_not_found_message_without_result_card(client):
+    response = client.get("/", {"student_no": "99999999"})
+    elements = parse_page(response)
+
+    assert response.status_code == 200
+
+    message = find_by_id(elements, "search-message")
+    assert message is not None
+    assert message["text"].strip() == "Öğrenci bulunamadı."
+
+    # Sonuç kartı gizlenmiş değil, HTML'de hiç bulunmamalı.
+    assert find_by_id(elements, "student-result") is None
+    assert find_by_id(elements, "result-student-no") is None
+    assert find_by_id(elements, "result-full-name") is None
