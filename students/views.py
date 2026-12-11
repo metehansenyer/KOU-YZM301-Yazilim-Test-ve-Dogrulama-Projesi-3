@@ -6,6 +6,7 @@ from student_search import find_student
 
 ENTER_NUMBER_MESSAGE = "Öğrenci numarası giriniz."
 FOUND_MESSAGE = "Öğrenci bulundu."
+NOT_FOUND_MESSAGE = "Öğrenci bulunamadı."
 
 
 def search(request):
@@ -18,6 +19,8 @@ def search(request):
         student = find_student(STUDENTS, student_no)
         if student is not None:
             message = FOUND_MESSAGE
+        else:
+            message = NOT_FOUND_MESSAGE
 
     context = {
         "student_no": student_no,
