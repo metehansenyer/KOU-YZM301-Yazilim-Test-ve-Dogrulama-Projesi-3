@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- <proje>/.venv/bin/python
+django: version: 5.2.19, settings: obs_project.settings (from ini)
+rootdir: <proje>
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 1 item
+
+tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001 PASSED [100%]
+
+============================== 1 passed in 0.08s ===============================

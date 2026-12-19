@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- <proje>/.venv/bin/python
+django: version: 5.2.19, settings: obs_project.settings (from ini)
+rootdir: <proje>
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 1 item
+
+tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001 FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_s2_find_student_returns_ada_deniz_for_20260001 ______________
+
+    def test_s2_find_student_returns_ada_deniz_for_20260001():
+>       result = find_student(STUDENTS, "20260001")
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_student_search.py:7: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+students = [{'full_name': 'Ada Deniz', 'student_no': '20260001'}, {'full_name': 'Ege Kaya', 'student_no': '20260002'}, {'full_name': 'İpek Şen', 'student_no': '20260003'}, {'full_name': 'Oğuz Eren', 'student_no': '02026004'}]
+student_no = '20260001'
+
+    def find_student(students, student_no):
+        """Numarası tam eşleşen öğrenci kaydını veya None döndürür.
+    
+        students: student_no ve full_name alanlı sözlüklerden oluşan liste.
+        student_no: aranacak öğrenci numarası; str türündedir.
+    
+        Eşleşmede ilgili kayda eşit bir sözlük döndürülür. Boş dize veya
+        eşleşmeyen numara için None döndürülür. Kısmi eşleşme yapılmaz.
+        Öğrenci numaralarının başındaki sıfırlar korunur.
+        Kaynak liste, kayıtlar ve kayıt sırası değiştirilmez.
+    
+        Bu taslakta uygulama kodu bilinçli olarak tamamlanmamıştır.
+        Önce beklenen davranışı tanımlayan bir test yazınız.
+        """
+>       raise NotImplementedError("Arama işlevini TDD adımlarıyla tamamlayınız.")
+E       NotImplementedError: Arama işlevini TDD adımlarıyla tamamlayınız.
+
+student_search.py:18: NotImplementedError
+=========================== short test summary info ============================
+FAILED tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001
+============================== 1 failed in 0.13s ===============================

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><title>YZM301 Ödev 3 Raporu — Grup 9</title>
+<style>
+@page { size: A4; margin: 16mm 14mm 16mm 14mm; }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1d1d1f; }
+h1 { font-size: 18pt; margin: 0 0 2pt; }
+h2 { font-size: 13pt; margin: 18pt 0 6pt; border-bottom: 1px solid #ccc; padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 10pt 0 4pt; break-after: avoid; }
+.sub { color: #555; margin-bottom: 10pt; }
+.meta td { border: none; padding: 1pt 8pt 1pt 0; vertical-align: top; }
+.meta td:first-child { width: 17%; }
+table { border-collapse: collapse; width: 100%; font-size: 8.3pt; margin: 4pt 0 8pt; }
+th, td { border: 1px solid #bbb; padding: 3pt 4pt; vertical-align: top; text-align: left; overflow-wrap: break-word; }
+table { table-layout: fixed; }
+td code { overflow-wrap: anywhere; }
+.t1 th:nth-child(1) { width: 9%; } .t1 th:nth-child(2) { width: 20%; } .t1 th:nth-child(3) { width: 40%; }
+.t2 th:nth-child(1) { width: 7%; }
+.t3 th:nth-child(1) { width: 13%; } .t3 th:nth-child(2) { width: 11%; } .t3 th:nth-child(3) { width: 14%; } .t3 th:nth-child(5) { width: 18%; }
+th { background: #eef0f3; }
+tr { break-inside: avoid; }
+code { font-family: Menlo, Consolas, monospace; font-size: 0.92em; background: #f3f3f3; padding: 0 2px; border-radius: 2px; }
+a { color: #0645ad; text-decoration: none; }
+pre { font-family: Menlo, Consolas, monospace; font-size: 6.9pt; line-height: 1.35; background: #fafafa; border: 1px solid #ddd; padding: 6pt; white-space: pre-wrap; overflow-wrap: anywhere; margin: 4pt 0; }
+.pass { color: #1a7f37; } .fail { color: #c62828; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; break-inside: avoid; }
+.shots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6pt; break-inside: avoid; }
+.shots figure { margin: 0; }
+.shots .img { border: 1px solid #ccc; height: 118pt; overflow: hidden; }
+.shots img { width: 200%; display: block; }
+figcaption { font-size: 8pt; color: #555; margin-top: 2pt; }
+ul { margin: 3pt 0 6pt 14pt; padding: 0; }
+.pb { break-before: page; }
+</style></head><body>
+
+<h1>Test Sürüşlü Geliştirme ile Öğrenci Sorgulama</h1>
+<div class="sub">YZM301 Yazılım Test ve Doğrulama — Ödev 3 · Grup 9 · 19 Aralık 2026</div>
+<table class="meta">
+<tr><td><b>GitHub deposu</b></td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3">https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3</a></td></tr>
+<tr><td><b>Üyeler</b></td><td>Metehan Şenyer (230229047), Aslı Sudenur Şahin (240229078), Beyza Nur Ulukuş (240229076), Pınar Erva Gündağ (240229073)</td></tr>
+<tr><td><b>Ortam</b></td><td>macOS 27.2.1, Python 3.12.16, Django 5.2.19, pytest 8.4.2, pytest-django 4.14.0, Selenium 4.52.0, Google Chrome 159.0.8154.60. Geliştirme sırasında Windows 11 ve Microsoft Edge de kullanıldı (<code>BROWSER=edge</code>).</td></tr>
+<tr><td><b>Son test komutu</b></td><td><code>python manage.py runserver 127.0.0.1:8000</code> açıkken <code>python -m pytest -v</code></td></tr>
+</table>
+
+<h2>1. Uygulama ve ek senaryo</h2>
+<p>Uygulama, öğrenci numarasıyla sorgulama yapılan tek sayfalık bir Django prototipidir. <code>/</code> adresindeki form numarayı
+<code>GET</code> isteğiyle <code>student_no</code> parametresinde gönderir. View, <code>find_student(STUDENTS, student_no)</code> fonksiyonunu
+çağırır; fonksiyon numarayı tam olarak eşleştirir, eşleşmede kaydın kopyasını, aksi hâlde <code>None</code> döndürür.
+Kayıt bulunduğunda <code>Öğrenci bulundu.</code> mesajıyla birlikte numara ve adı içeren sonuç kartı gösterilir. Bilinmeyen numarada
+<code>Öğrenci bulunamadı.</code>, ilk açılışta ve boş sorguda <code>Öğrenci numarası giriniz.</code> görünür; bu durumlarda sonuç kartı
+DOM'da hiç yer almaz. Veritabanı kullanılmaz; dört kurgusal kayıt <code>student_data.py</code> dosyasındadır.</p>
+<p><b>Ek senaryo (E1) — boşluklu giriş:</b> Numaranın çevresindeki boşluklar temizlenir; <code>" 20260001 "</code> sorgusu Ada Deniz'i
+bulur, yalnız boşluktan oluşan sorgu boş sorgu sayılır. Davranış iki birim ve iki görünüm testiyle tanımlandı; RED commit'inde
+4 testten 3'ü başarısızdı, <code>student_search.py</code> ve <code>views.py</code> dosyalarına <code>.strip()</code> eklenince hepsi geçti.</p>
+<p><b>Test düzeyleri:</b> 8 birim testi (<code>tests/test_student_search.py</code>), 11 görünüm testi
+(<code>tests/test_views.py</code>, pytest-django test istemcisi) ve 4 Selenium tarayıcı testi (<code>tests/test_functional.py</code>).
+Tarayıcı akışlarından biri ilk açılıştan başarılı aramaya geçişi (S2), diğeri aynı oturumdaki ardışık sorguları (S7) sınar.
+Her Selenium testi kendi tarayıcısını açıp kapattığı için testler birbirinden bağımsızdır.</p>
+
+<h2>2. Senaryolar, testler ve son durum</h2>
+<div class="t1"><table><thead><tr><th>Senaryo</th><th>Beklenen sonuç</th><th>Test adı / araç</th><th>Sonuç</th></tr></thead><tbody><tr><td>S1</td><td>Form ve <code>Öğrenci numarası giriniz.</code> mesajı görünür; sonuç kartı yoktur.</td><td><code>test_s1_page_heading</code>, <code>test_s1_page_has_get_search_form</code>, <code>test_s1_page_has_student_no_input_and_search_button</code>, <code>test_s1_page_shows_enter_number_message</code>, <code>test_s1_page_has_no_result_card</code> / pytest-django; <code>test_s1_initial_page_shows_form_and_message_without_result</code> / Selenium</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23).</td></tr><tr><td>S2</td><td><code>20260001</code> için Ada Deniz ve numarası görünür.</td><td><code>test_s2_find_student_returns_ada_deniz_for_20260001</code> / pytest; <code>test_s2_search_20260001_shows_ada_deniz_result_card</code> / pytest-django; <code>test_s2_user_searches_20260001_and_sees_ada_deniz</code> / Selenium</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). Birim ve görünüm testleri RED–GREEN döngüsüyle geliştirildi; tarayıcı testi, view ve sonuç kartı önceki adımda eklendiği için ilk çalıştırmada geçti.</td></tr><tr><td>S3</td><td><code>20260002</code> için Ege Kaya görünür.</td><td><code>test_s3_find_student_returns_ege_kaya_for_20260002</code> / pytest; <code>test_s3_search_20260002_shows_ege_kaya_result_card</code> / pytest-django</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). Testler ilk çalıştırmada geçti; S2 kodu zaten tam eşleşme yapıyordu.</td></tr><tr><td>S4</td><td><code>99999999</code> için <code>None</code>; bulunamadı mesajı, sonuç kartı yok.</td><td><code>test_s4_unknown_student_no_returns_none</code> / pytest; <code>test_s4_unknown_student_shows_not_found_message_without_result_card</code> / pytest-django; <code>test_s4_unknown_student_no_shows_not_found_without_result</code> / Selenium</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23).</td></tr><tr><td>S5</td><td><code>2026</code> tam numarayla eşleşmez; <code>None</code>.</td><td><code>test_s5_partial_student_no_returns_none</code> / pytest</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). Test ilk çalıştırmada geçti; kod değişmedi.</td></tr><tr><td>S6</td><td>Boş sorgu için <code>None</code>; numara girme mesajı, sonuç kartı yok.</td><td><code>test_s6_empty_student_no_returns_none</code> / pytest; <code>test_s6_empty_search_shows_enter_number_message_without_result_card</code> / pytest-django</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). Testler ilk çalıştırmada geçti; boş dize kontrolü S1–S2 kodunda zaten vardı.</td></tr><tr><td>S7</td><td>Aynı tarayıcıda <code>20260001 → 20260002 → 99999999</code>; sonuç yenilenir, son adımda eski kart kalmaz.</td><td><code>test_s7_consecutive_searches_update_result_and_remove_old_card</code> / Selenium</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). Test ilk çalıştırmada geçti; view her istekte yalnız o sorgunun sonucunu gösterdiği için kod değişmedi. View, bulunamayan aramada önceki kartı gösterecek şekilde geçici olarak bozulduğunda test son adımda başarısız oldu.</td></tr><tr><td>S8</td><td>Kaynak liste, kayıtlar ve sıra korunur; tekrar sorgu aynı sonucu verir.</td><td><code>test_s8_search_does_not_modify_list_and_repeats_same_result</code> / pytest</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). Test ilk çalıştırmada geçti; <code>find_student</code> kaydın kopyasını döndürdüğü için kod değişmedi.</td></tr><tr><td>E1 — boşluklu giriş</td><td>Dış boşluklar temizlenir; <code> 20260001 </code> için Ada Deniz bulunur; yalnız boşluk girilmesi boş sorgu sayılır.</td><td><code>test_e1_student_no_with_surrounding_spaces_finds_student</code>, <code>test_e1_only_spaces_is_treated_as_empty_search</code> / pytest; <code>test_e1_search_with_surrounding_spaces_shows_ada_deniz</code>, <code>test_e1_only_spaces_search_is_treated_as_empty</code> / pytest-django</td><td>Geçti (sunucu açıkken <code>python -m pytest -v</code>, 23/23). RED aşamasında 4 testten 3&#x27;ü başarısızdı; <code>.strip()</code> eklenince hepsi geçti.</td></tr></tbody></table></div>
+
+<h2>3. İki RED–GREEN döngüsü</h2>
+<div class="t2"><table><thead><tr><th>Senaryo</th><th>RED commit bağlantısı ve başarısızlık nedeni</th><th>GREEN commit bağlantısı ve sonuç</th></tr></thead><tbody><tr><td>S1</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/596f272">596f272</a> — Sayfa yalnız <code>Başlangıç sayfası</code> gösteriyordu; başlık, GET formu, numara kutusu/düğme ve <code>Öğrenci numarası giriniz.</code> mesajı olmadığı için 4 görünüm testi ve S1 Selenium testi (<code>&#x27;Başlangıç sayfası&#x27; != &#x27;Öğrenci Sorgulama&#x27;</code>) başarısız oldu; sonuç kartının olmaması testi geçti (5 başarısız, 1 geçti).</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/437d7a1">437d7a1</a> — <code>search.html</code> dosyasına başlık, form ve mesaj, <code>views.py</code> dosyasına mesaj bağlamı eklendi; 6 S1 testinin tamamı (5 görünüm, 1 Selenium) geçti.</td></tr><tr><td>S2</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/b40df4b">b40df4b</a> — <code>find_student</code> henüz yazılmadığı için <code>NotImplementedError</code> verdi; <code>20260001</code> için Ada Deniz kaydı dönmedi, birim testi başarısız oldu.</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/8fe7c9a">8fe7c9a</a> — <code>find_student</code> listede numarası birebir eşleşen kaydın kopyasını, yoksa <code>None</code> döndürecek şekilde yazıldı; test geçti.</td></tr></tbody></table></div>
+
+<h3>RED–GREEN karşılaştırması: S1 (görünüm ve Selenium testleri)</h3>
+<div class="cmp">
+<div><b class="fail">RED — 596f272</b><pre><span class="fail">tests/test_views.py::test_s1_page_heading FAILED                         [ 16%]</span>
+<span class="fail">tests/test_views.py::test_s1_page_has_get_search_form FAILED             [ 33%]</span>
+<span class="fail">tests/test_views.py::test_s1_page_has_student_no_input_and_search_button FAILED [ 50%]</span>
+<span class="fail">tests/test_views.py::test_s1_page_shows_enter_number_message FAILED      [ 66%]</span>
+<span class="pass">tests/test_views.py::test_s1_page_has_no_result_card PASSED              [ 83%]</span>
+<span class="fail">tests/test_functional.py::…::test_s1_initial_page_shows_form_and_message_without_result FAILED [100%]</span>
+<span class="fail">E       AssertionError: &#x27;Başlangıç sayfası&#x27; != &#x27;Öğrenci Sorgulama&#x27;</span>
+<span class="fail">========================= 5 failed, 1 passed in 3.57s ==========================</span></pre></div>
+<div><b class="pass">GREEN — 437d7a1</b><pre><span class="pass">tests/test_views.py::test_s1_page_heading PASSED                         [ 16%]</span>
+<span class="pass">tests/test_views.py::test_s1_page_has_get_search_form PASSED             [ 33%]</span>
+<span class="pass">tests/test_views.py::test_s1_page_has_student_no_input_and_search_button PASSED [ 50%]</span>
+<span class="pass">tests/test_views.py::test_s1_page_shows_enter_number_message PASSED      [ 66%]</span>
+<span class="pass">tests/test_views.py::test_s1_page_has_no_result_card PASSED              [ 83%]</span>
+<span class="pass">tests/test_functional.py::…::test_s1_initial_page_shows_form_and_message_without_result PASSED [100%]</span>
+<span class="pass">============================== 6 passed in 1.58s ===============================</span></pre></div>
+</div>
+<h3>RED–GREEN karşılaştırması: S2 (birim testi)</h3>
+<div class="cmp">
+<div><b class="fail">RED — b40df4b</b><pre><span class="fail">tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001 FAILED [100%]</span>
+<span class="fail">E       NotImplementedError: Arama işlevini TDD adımlarıyla tamamlayınız.</span>
+<span class="fail">============================== 1 failed in 0.13s ===============================</span></pre></div>
+<div><b class="pass">GREEN — 8fe7c9a</b><pre><span class="pass">tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001 PASSED [100%]</span>
+<span class="pass">============================== 1 passed in 0.08s ===============================</span></pre></div>
+</div>
+<p style="font-size:8pt;color:#555">Çıktılar, ilgili commit'ler ayrı bir çalışma ağacında yeniden kurularak
+<code>python -m pytest -v</code> ile üretilmiştir; tam çıktılar <code>rapor/kanit/</code> klasöründedir.</p>
+
+<h2 class="pb">4. Üyeler, GitHub hesapları ve katkılar</h2>
+<div class="t3"><table><thead><tr><th>Ad soyad</th><th>Öğrenci numarası</th><th>GitHub kullanıcı adı</th><th>Somut katkı</th><th>Commit bağlantısı</th></tr></thead><tbody><tr><td>Metehan Şenyer</td><td>230229047</td><td>metehansenyer</td><td>GitHub deposunun kurulması ve başlangıç projesi; S1 görünüm testleri ve Selenium testi; <code>search.html</code> başlık, form ve mesaj, <code>views.py</code> mesaj bağlamı; S7 ardışık sorgu Selenium testi; grubun commit&#x27;lerinin ve son toplu test çalıştırmasının kontrolü; rapor ve kanıtların hazırlanması</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/27dadeb">Initial project</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/596f272">S1 RED</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/437d7a1">S1 GREEN</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/f0f770d">S7</a></td></tr><tr><td>Aslı Sudenur Şahin</td><td>240229078</td><td>aslisudesahin</td><td>S2 birim, görünüm ve Selenium testleri; <code>find_student</code> tam eşleşme kodu, <code>views.py</code> sorgu mantığı ve <code>search.html</code> sonuç kartı; Selenium tarayıcı çatısı (varsayılan Chrome, <code>BROWSER=edge</code> ile Edge); S3 birim ve görünüm testleri ; Üye 1&#x27;in S1 commit&#x27;lerinin incelenmesi</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/b40df4b">S2 RED</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/8fe7c9a">S2 GREEN</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/9482fdb">S2 sonuç kartı</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/d44053d">S2 Selenium GREEN</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/b26ce50">S3</a></td></tr><tr><td>Beyza Nur Ulukuş</td><td>240229076</td><td>beyzanurulukus1</td><td>S4 birim, görünüm ve Selenium testleri ile bulunamadı mesajı; S5 kısmi eşleşme testi; Üye 2&#x27;nin S2–S3 kodunun incelenmesi</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/f88668e">S4 RED</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/8a1d017">S4 GREEN</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/06a7a31">S5</a></td></tr><tr><td>Pınar Erva Gündağ</td><td>240229073</td><td>pnarerva</td><td>S6 boş arama birim ve görünüm testleri; S8 liste/sıra korunumu birim testi; E1 boşluklu giriş testleri ve kodu (<code>student_search.py</code>, <code>views.py</code>); Üye 3&#x27;ün S4–S5 commit&#x27;lerinin incelenmesi; ZIP teslimi</td><td><a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/32d9aa7">E1 RED</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/53b6bc5">E1 GREEN</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/0bb3844">S6</a>, <a href="https://github.com/metehansenyer/KOU-YZM301-Yazilim-Test-ve-Dogrulama-Projesi-3/commit/654eb7d">S8</a></td></tr></tbody></table></div>
+<p>Görev dağılımı sıralıdır: Üye 1 depoyu kurup S1'i ve sonradan S7'yi, Üye 2 S2–S3'ü, Üye 3 S4–S5'i, Üye 4 S6, S8 ve E1'i
+geliştirdi. Üye 2, 3 ve 4 tabloda belirtildiği gibi bir önceki üyenin commit'lerini inceledi; Üye 1 son toplu test
+çalıştırmasını ve raporu hazırladı.</p>
+
+<h2>5. Uygulama görüntüleri</h2>
+<div class="shots">
+<figure><div class="img"><img src="kanit/ekran_ilk_acilis.png"></div><figcaption>İlk açılış (S1): form ve yönlendirme mesajı, kart yok.</figcaption></figure>
+<figure><div class="img"><img src="kanit/ekran_bulundu.png"></div><figcaption><code>20260001</code> (S2): Ada Deniz sonuç kartı.</figcaption></figure>
+<figure><div class="img"><img src="kanit/ekran_bulunamadi.png"></div><figcaption><code>99999999</code> (S4): bulunamadı mesajı, kart yok.</figcaption></figure>
+</div>
+
+<h2>6. Son toplu test çıktısı</h2>
+<p>Sunucu <code>python manage.py runserver 127.0.0.1:8000</code> ile açıkken çalıştırılan <code>python -m pytest -v</code> çıktısı:</p>
+<pre>============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- &lt;proje&gt;/.venv/bin/python
+django: version: 5.2.19, settings: obs_project.settings (from ini)
+rootdir: &lt;proje&gt;
+configfile: pytest.ini
+testpaths: tests
+plugins: django-4.14.0
+collecting ... collected 23 items
+
+tests/test_functional.py::StudentSearchFunctionalTests::test_s1_initial_page_shows_form_and_message_without_result <span class="pass">PASSED</span> [  4%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s2_user_searches_20260001_and_sees_ada_deniz <span class="pass">PASSED</span> [  8%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s4_unknown_student_no_shows_not_found_without_result <span class="pass">PASSED</span> [ 13%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s7_consecutive_searches_update_result_and_remove_old_card <span class="pass">PASSED</span> [ 17%]
+tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001 <span class="pass">PASSED</span> [ 21%]
+tests/test_student_search.py::test_s3_find_student_returns_ege_kaya_for_20260002 <span class="pass">PASSED</span> [ 26%]
+tests/test_student_search.py::test_s4_unknown_student_no_returns_none <span class="pass">PASSED</span> [ 30%]
+tests/test_student_search.py::test_s5_partial_student_no_returns_none <span class="pass">PASSED</span> [ 34%]
+tests/test_student_search.py::test_s6_empty_student_no_returns_none <span class="pass">PASSED</span> [ 39%]
+tests/test_student_search.py::test_s8_search_does_not_modify_list_and_repeats_same_result <span class="pass">PASSED</span> [ 43%]
+tests/test_student_search.py::test_e1_student_no_with_surrounding_spaces_finds_student <span class="pass">PASSED</span> [ 47%]
+tests/test_student_search.py::test_e1_only_spaces_is_treated_as_empty_search <span class="pass">PASSED</span> [ 52%]
+tests/test_views.py::test_s1_page_heading <span class="pass">PASSED</span>                         [ 56%]
+tests/test_views.py::test_s1_page_has_get_search_form <span class="pass">PASSED</span>             [ 60%]
+tests/test_views.py::test_s1_page_has_student_no_input_and_search_button <span class="pass">PASSED</span> [ 65%]
+tests/test_views.py::test_s1_page_shows_enter_number_message <span class="pass">PASSED</span>      [ 69%]
+tests/test_views.py::test_s1_page_has_no_result_card <span class="pass">PASSED</span>              [ 73%]
+tests/test_views.py::test_s2_search_20260001_shows_ada_deniz_result_card <span class="pass">PASSED</span> [ 78%]
+tests/test_views.py::test_s3_search_20260002_shows_ege_kaya_result_card <span class="pass">PASSED</span> [ 82%]
+tests/test_views.py::test_s4_unknown_student_shows_not_found_message_without_result_card <span class="pass">PASSED</span> [ 86%]
+tests/test_views.py::test_s6_empty_search_shows_enter_number_message_without_result_card <span class="pass">PASSED</span> [ 91%]
+tests/test_views.py::test_e1_search_with_surrounding_spaces_shows_ada_deniz <span class="pass">PASSED</span> [ 95%]
+tests/test_views.py::test_e1_only_spaces_search_is_treated_as_empty <span class="pass">PASSED</span> [100%]
+
+<span class="pass">============================== 23 passed in 6.25s ==============================</span></pre>
+</body></html>

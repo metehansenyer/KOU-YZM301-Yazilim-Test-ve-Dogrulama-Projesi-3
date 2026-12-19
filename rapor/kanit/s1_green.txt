@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- <proje>/.venv/bin/python
+django: version: 5.2.19, settings: obs_project.settings (from ini)
+rootdir: <proje>
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 6 items
+
+tests/test_views.py::test_s1_page_heading PASSED                         [ 16%]
+tests/test_views.py::test_s1_page_has_get_search_form PASSED             [ 33%]
+tests/test_views.py::test_s1_page_has_student_no_input_and_search_button PASSED [ 50%]
+tests/test_views.py::test_s1_page_shows_enter_number_message PASSED      [ 66%]
+tests/test_views.py::test_s1_page_has_no_result_card PASSED              [ 83%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s1_initial_page_shows_form_and_message_without_result PASSED [100%]
+
+============================== 6 passed in 1.58s ===============================

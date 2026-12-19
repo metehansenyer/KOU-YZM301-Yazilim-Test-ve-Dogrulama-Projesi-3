@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- <proje>/.venv/bin/python
+django: version: 5.2.19, settings: obs_project.settings (from ini)
+rootdir: <proje>
+configfile: pytest.ini
+testpaths: tests
+plugins: django-4.14.0
+collecting ... collected 23 items
+
+tests/test_functional.py::StudentSearchFunctionalTests::test_s1_initial_page_shows_form_and_message_without_result PASSED [  4%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s2_user_searches_20260001_and_sees_ada_deniz PASSED [  8%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s4_unknown_student_no_shows_not_found_without_result PASSED [ 13%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s7_consecutive_searches_update_result_and_remove_old_card PASSED [ 17%]
+tests/test_student_search.py::test_s2_find_student_returns_ada_deniz_for_20260001 PASSED [ 21%]
+tests/test_student_search.py::test_s3_find_student_returns_ege_kaya_for_20260002 PASSED [ 26%]
+tests/test_student_search.py::test_s4_unknown_student_no_returns_none PASSED [ 30%]
+tests/test_student_search.py::test_s5_partial_student_no_returns_none PASSED [ 34%]
+tests/test_student_search.py::test_s6_empty_student_no_returns_none PASSED [ 39%]
+tests/test_student_search.py::test_s8_search_does_not_modify_list_and_repeats_same_result PASSED [ 43%]
+tests/test_student_search.py::test_e1_student_no_with_surrounding_spaces_finds_student PASSED [ 47%]
+tests/test_student_search.py::test_e1_only_spaces_is_treated_as_empty_search PASSED [ 52%]
+tests/test_views.py::test_s1_page_heading PASSED                         [ 56%]
+tests/test_views.py::test_s1_page_has_get_search_form PASSED             [ 60%]
+tests/test_views.py::test_s1_page_has_student_no_input_and_search_button PASSED [ 65%]
+tests/test_views.py::test_s1_page_shows_enter_number_message PASSED      [ 69%]
+tests/test_views.py::test_s1_page_has_no_result_card PASSED              [ 73%]
+tests/test_views.py::test_s2_search_20260001_shows_ada_deniz_result_card PASSED [ 78%]
+tests/test_views.py::test_s3_search_20260002_shows_ege_kaya_result_card PASSED [ 82%]
+tests/test_views.py::test_s4_unknown_student_shows_not_found_message_without_result_card PASSED [ 86%]
+tests/test_views.py::test_s6_empty_search_shows_enter_number_message_without_result_card PASSED [ 91%]
+tests/test_views.py::test_e1_search_with_surrounding_spaces_shows_ada_deniz PASSED [ 95%]
+tests/test_views.py::test_e1_only_spaces_search_is_treated_as_empty PASSED [100%]
+
+============================== 23 passed in 6.25s ==============================

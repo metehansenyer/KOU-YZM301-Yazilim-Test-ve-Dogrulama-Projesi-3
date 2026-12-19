@@ -1,0 +1,96 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0 -- <proje>/.venv/bin/python
+django: version: 5.2.19, settings: obs_project.settings (from ini)
+rootdir: <proje>
+configfile: pytest.ini
+plugins: django-4.14.0
+collecting ... collected 6 items
+
+tests/test_views.py::test_s1_page_heading FAILED                         [ 16%]
+tests/test_views.py::test_s1_page_has_get_search_form FAILED             [ 33%]
+tests/test_views.py::test_s1_page_has_student_no_input_and_search_button FAILED [ 50%]
+tests/test_views.py::test_s1_page_shows_enter_number_message FAILED      [ 66%]
+tests/test_views.py::test_s1_page_has_no_result_card PASSED              [ 83%]
+tests/test_functional.py::StudentSearchFunctionalTests::test_s1_initial_page_shows_form_and_message_without_result FAILED [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_s1_page_heading _____________________________
+
+client = <django.test.client.Client object at 0x10803b080>
+
+    def test_s1_page_heading(client):
+        response = client.get("/")
+    
+        assert response.status_code == 200
+>       assert "Öğrenci Sorgulama" in response.content.decode("utf-8")
+E       assert 'Öğrenci Sorgulama' in '<!doctype html>\n<html lang="tr">\n<head>\n    <meta charset="utf-8">\n    <title>Ödev 3</title>\n</head>\n<body>\n    <h1>Başlangıç sayfası</h1>\n</body>\n</html>\n'
+E        +  where '<!doctype html>\n<html lang="tr">\n<head>\n    <meta charset="utf-8">\n    <title>Ödev 3</title>\n</head>\n<body>\n    <h1>Başlangıç sayfası</h1>\n</body>\n</html>\n' = <built-in method decode of bytes object at 0x107f6a9a0>('utf-8')
+E        +    where <built-in method decode of bytes object at 0x107f6a9a0> = b'<!doctype html>\n<html lang="tr">\n<head>\n    <meta charset="utf-8">\n    <title>\xc3\x96dev 3</title>\n</head>\n<body>\n    <h1>Ba\xc5\x9flang\xc4\xb1\xc3\xa7 sayfas\xc4\xb1</h1>\n</body>\n</html>\n'.decode
+E        +      where b'<!doctype html>\n<html lang="tr">\n<head>\n    <meta charset="utf-8">\n    <title>\xc3\x96dev 3</title>\n</head>\n<body>\n    <h1>Ba\xc5\x9flang\xc4\xb1\xc3\xa7 sayfas\xc4\xb1</h1>\n</body>\n</html>\n' = <HttpResponse status_code=200, "text/html; charset=utf-8">.content
+
+tests/test_views.py:49: AssertionError
+_______________________ test_s1_page_has_get_search_form _______________________
+
+client = <django.test.client.Client object at 0x1080ad760>
+
+    def test_s1_page_has_get_search_form(client):
+        response = client.get("/")
+        elements = parse_page(response)
+    
+        forms = [e for e in elements if e["tag"] == "form"]
+>       assert len(forms) == 1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+tests/test_views.py:57: AssertionError
+_____________ test_s1_page_has_student_no_input_and_search_button ______________
+
+client = <django.test.client.Client object at 0x1080af470>
+
+    def test_s1_page_has_student_no_input_and_search_button(client):
+        response = client.get("/")
+        elements = parse_page(response)
+    
+        student_no_input = find_by_id(elements, "student-no")
+>       assert student_no_input is not None
+E       assert None is not None
+
+tests/test_views.py:67: AssertionError
+___________________ test_s1_page_shows_enter_number_message ____________________
+
+client = <django.test.client.Client object at 0x1080adca0>
+
+    def test_s1_page_shows_enter_number_message(client):
+        response = client.get("/")
+        elements = parse_page(response)
+    
+        message = find_by_id(elements, "search-message")
+>       assert message is not None
+E       assert None is not None
+
+tests/test_views.py:83: AssertionError
+_ StudentSearchFunctionalTests.test_s1_initial_page_shows_form_and_message_without_result _
+
+self = <test_functional.StudentSearchFunctionalTests testMethod=test_s1_initial_page_shows_form_and_message_without_result>
+
+    def test_s1_initial_page_shows_form_and_message_without_result(self):
+        # Kullanıcı sorgulama sayfasını ilk kez açar.
+        self.browser.get(self.base_url + "/")
+    
+        # Sayfa başlığında "Öğrenci Sorgulama" görür.
+        heading = self.wait.until(
+            EC.presence_of_element_located((By.TAG_NAME, "h1"))
+        )
+>       self.assertEqual(heading.text, "Öğrenci Sorgulama")
+E       AssertionError: 'Başlangıç sayfası' != 'Öğrenci Sorgulama'
+E       - Başlangıç sayfası
+E       + Öğrenci Sorgulama
+
+tests/test_functional.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_views.py::test_s1_page_heading - assert 'Öğrenci Sorgulama'...
+FAILED tests/test_views.py::test_s1_page_has_get_search_form - assert 0 == 1
+FAILED tests/test_views.py::test_s1_page_has_student_no_input_and_search_button
+FAILED tests/test_views.py::test_s1_page_shows_enter_number_message - assert ...
+FAILED tests/test_functional.py::StudentSearchFunctionalTests::test_s1_initial_page_shows_form_and_message_without_result
+========================= 5 failed, 1 passed in 3.57s ==========================
