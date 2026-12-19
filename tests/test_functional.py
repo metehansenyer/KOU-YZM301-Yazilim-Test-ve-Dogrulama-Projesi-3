@@ -123,3 +123,66 @@ class StudentSearchFunctionalTests(unittest.TestCase):
         self.assertEqual(
             self.browser.find_elements(By.ID, "student-result"), []
         )
+
+    def _search_on_current_page(self, student_no):
+        """Açık sayfadaki formla arama yapar ve yeni sayfanın yüklenmesini bekler."""
+        old_page = self.browser.find_element(By.TAG_NAME, "html")
+        student_no_input = self.browser.find_element(By.ID, "student-no")
+        student_no_input.clear()
+        student_no_input.send_keys(student_no)
+        self.browser.find_element(By.ID, "search-button").click()
+        self.wait.until(EC.staleness_of(old_page))
+        self.wait.until(EC.presence_of_element_located((By.ID, "search-message")))
+
+    def test_s7_consecutive_searches_update_result_and_remove_old_card(self):
+        # Kullanıcı sayfayı bir kez açar; bütün aramaları aynı akışta yapar.
+        self.browser.get(self.base_url + "/")
+
+        # İlk aramada Ada Deniz'in kartını görür.
+        self._search_on_current_page("20260001")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text,
+            "Öğrenci bulundu.",
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-student-no").text,
+            "20260001",
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text,
+            "Ada Deniz",
+        )
+
+        # Aynı sayfadan ikinci numarayı arar; kart Ege Kaya ile güncellenir.
+        self._search_on_current_page("20260002")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text,
+            "Öğrenci bulundu.",
+        )
+        self.assertEqual(
+            len(self.browser.find_elements(By.ID, "student-result")), 1
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-student-no").text,
+            "20260002",
+        )
+        self.assertEqual(
+            self.browser.find_element(By.ID, "result-full-name").text,
+            "Ege Kaya",
+        )
+
+        # Son olarak kayıtlı olmayan bir numara arar.
+        self._search_on_current_page("99999999")
+        self.assertEqual(
+            self.browser.find_element(By.ID, "search-message").text,
+            "Öğrenci bulunamadı.",
+        )
+
+        # Önceki aramadan kalan kart artık sayfada yoktur.
+        self.assertEqual(
+            self.browser.find_elements(By.ID, "student-result"), []
+        )
+        self.assertEqual(
+            self.browser.find_elements(By.ID, "result-full-name"), []
+        )
+        self.assertNotIn("Ege Kaya", self.browser.find_element(By.TAG_NAME, "body").text)
